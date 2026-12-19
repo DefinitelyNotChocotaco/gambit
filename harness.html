@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Gambit · battle harness</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #0d0a1a;
+        color: #f2e6c9;
+        font-family: 'Pixelify Sans', monospace;
+        overflow: hidden;
+      }
+      #app {
+        position: relative;
+        margin: 0 auto;
+        width: 100%;
+        max-width: 480px;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background: #2a2245;
+        box-shadow: 0 0 0 2px #1b1430, 0 0 60px rgba(0, 0, 0, 0.6);
+      }
+      #battle {
+        position: relative;
+        flex: 0 0 46%;
+        min-height: 300px;
+        overflow: hidden;
+        background: #2a2245;
+      }
+      #app.full #battle {
+        flex: 1 1 auto;
+      }
+      #app.full #panel {
+        display: none;
+      }
+      #view {
+        position: absolute;
+        inset: 0;
+      }
+      #hud {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        right: 6px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        pointer-events: none;
+        z-index: 5;
+      }
+      .pill {
+        background: rgba(27, 20, 48, 0.82);
+        border: 2px solid #1b1430;
+        border-radius: 6px;
+        padding: 4px 8px;
+        font-weight: 700;
+        font-size: 15px;
+        min-height: 22px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      #gold {
+        color: #ffd75e;
+        transition: transform 0.08s;
+      }
+      #gold.bump {
+        transform: scale(1.15);
+      }
+      #stagepill {
+        flex-direction: column;
+        gap: 0;
+        font-size: 20px;
+        line-height: 1;
+        padding: 3px 12px 5px;
+      }
+      #stagepill small {
+        font-size: 11px;
+        color: #8a7cc4;
+        letter-spacing: 1px;
+      }
+      #panel {
+        flex: 1 1 auto;
+        background: #f2e6c9;
+        color: #1b1430;
+        padding: 10px 12px;
+        font-size: 14px;
+        overflow: auto;
+        border-top: 3px solid #1b1430;
+      }
+      #panel h3 {
+        margin: 0 0 6px;
+        font-size: 16px;
+      }
+      #panel ol {
+        margin: 0;
+        padding-left: 22px;
+      }
+      #controls {
+        position: fixed;
+        right: 8px;
+        bottom: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        z-index: 20;
+        max-width: 300px;
+        justify-content: flex-end;
+      }
+      #controls button,
+      #controls select {
+        font: inherit;
+        font-size: 13px;
+        background: #1b1430;
+        color: #f2e6c9;
+        border: 2px solid #5ee0e0;
+        border-radius: 4px;
+        padding: 4px 8px;
+        cursor: pointer;
+      }
+      #controls button.on {
+        background: #5ee0e0;
+        color: #1b1430;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="battle">
+        <div id="view"></div>
+        <div id="hud">
+          <div class="pill" id="gold"><span>●</span><span id="goldnum">0</span></div>
+          <div class="pill" id="stagepill"><small id="stagelabel">STAGE</small><span id="stagenum">1</span></div>
+          <div class="pill" id="speedpill">×1</div>
+        </div>
+      </div>
+      <div id="panel">
+        <h3 id="casename">—</h3>
+        <ol id="rules"></ol>
+      </div>
+    </div>
+    <div id="controls">
+      <select id="case"></select>
+      <button data-speed="1" class="on">1×</button>
+      <button data-speed="2">2×</button>
+      <button data-speed="3">3×</button>
+      <button id="pause">pause</button>
+      <button id="layout">full</button>
+      <button id="motion">motion: on</button>
+    </div>
+    <script type="module" src="/src/render/harness.ts"></script>
+  </body>
+</html>
