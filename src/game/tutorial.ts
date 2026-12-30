@@ -457,7 +457,7 @@ function view(id: LessonId, c: ViewCtx): CoachView {
   const wallLine = 'Wall: Strike alone can’t go deeper.';
   switch (id) {
     case 'watch':
-      return { id, line1: 'Your hero runs this program.', line2: 'One rule: Strike. Watch it work.', ghosts: [], skipAll: true };
+      return { id, line1: 'Your hero follows these rules.', line2: 'Right now, just Strike.', ghosts: [], skipAll: true };
 
     case 'second': {
       if (c.phase !== 'edit') return { id, line1: 'The counter shows how often a rule triggers.', anchor: 'r0-turns', ghosts: [] };
@@ -491,7 +491,7 @@ function view(id: LessonId, c: ViewCtx): CoachView {
         return {
           id,
           line1: `Gear ×${c.gearMult.toFixed(2)}. Your rules ${x(c.rulesMult)}.`,
-          line2: 'Gear helps. Rules win. Back to your rules!',
+          line2: 'Back to your rules.',
           ghosts: [],
           win: true,
           anchor: c.tab === 'rules' ? undefined : 'tab-rules',

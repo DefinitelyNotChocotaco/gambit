@@ -398,7 +398,7 @@ const HOWTO: { icon: string; line: string }[] = [
   { icon: 'i_play', line: 'Each tick, the first rule that can fire, fires.' },
   { icon: LINKS.chain.icon, line: `Chain fires the next rule too: ×${BALANCE.chain.base} per step.` },
   { icon: ACTIONS.shatter.icon, line: 'Put your biggest hit last in a chain.' },
-  { icon: 'i_firewall', line: 'Gate bosses block one trick. Rewrite, don’t grind.' },
+  { icon: 'i_firewall', line: 'Gate bosses block one trick. Change your rules.' },
 ];
 
 const LESSON_NAMES: Partial<Record<LessonId, string>> = {

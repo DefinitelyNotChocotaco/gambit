@@ -159,7 +159,7 @@ export function RulesPanel() {
           <h2>Program</h2>
           {show.counter && (
             <span>
-              {draft.rules.filter((r) => r.action).length}/{draft.rules.length} rules · top runs first
+              {draft.rules.filter((r) => r.action).length}/{draft.rules.length} rules · in priority order
             </span>
           )}
         </div>

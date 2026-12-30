@@ -12,9 +12,8 @@ export function Boot({ onStart, returning }: { onStart: () => void; returning: b
     <div className="boot" onPointerDown={onStart} role="button" tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && onStart()}>
       <div className="logo">GAMBIT</div>
       <Icon id="hero" frame={frame} scale={6} className="hero-img" />
-      <div className="tagline">Do less. Earn more. Because you're smarter.</div>
+      <div className="tagline">Write the rules. Fight the bugs.</div>
       <button className="btn primary start">{returning ? 'Continue' : 'Tap to start'}</button>
-      <div className="fine">You never control the hero. You program it.</div>
     </div>
   );
 }
